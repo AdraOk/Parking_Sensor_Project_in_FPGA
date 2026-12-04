@@ -1,5 +1,81 @@
 # EE2003 Digital Design Project — Parking Sensor (Basys 3 FPGA)
 
+## Kurulum ve Çalıştırma (AMD Vivado)
+
+Bu repo, Vivado'nun ürettiği geçici derleme dosyalarını içermez. Projeyi bilgisayarınızda tek komutla oluşturup açmak için `build.tcl` betiğini kullanabilirsiniz.
+
+### Gereksinimler
+* AMD Vivado (2025.2 veya uyumlu bir sürüm)
+
+### Proje Klasör Yapısı
+```text
+.
+├── src/                # VHDL / Verilog tasarım dosyaları
+├── sim/                # Testbench dosyaları
+├── constraints/        # Pin atama dosyaları (.xdc)
+├── build.tcl           # Vivado projesini otomatik oluşturan TCL betiği
+└── README.md
+```
+
+---
+
+### Linux İçin Çalıştırma
+
+Repoyu klonladıktan sonra **Terminal (Bash)** üzerinden proje klasörüne girin:
+
+```bash
+git clone <repo-linki>
+cd <proje-klasoru>
+```
+
+* **Arayüz (GUI) ile açmak için:**
+  ```bash
+  vivado -source build.tcl
+  ```
+* **Arayüz açmadan bitstream üretmek için (Batch Modu):**
+  ```bash
+  vivado -mode batch -source build.tcl
+  ```
+
+> **Not:** `vivado` komutu `PATH` değişkenine ekli değilse, önce ortam değişkenlerini yükleyin veya tam yol ile çalıştırın:
+> ```bash
+> /path/to/Vivado/2025.2/bin/vivado -source build.tcl
+> ```
+
+---
+
+### Windows İçin Çalıştırma
+
+Repoyu klonladıktan sonra **Command Prompt (CMD)**, **PowerShell** veya **Vivado 2025.2 Tcl Shell** üzerinden proje klasörüne girin:
+
+```powershell
+git clone <repo-linki>
+cd <proje-klasoru>
+```
+
+* **Arayüz (GUI) ile açmak için:**
+  ```powershell
+  vivado -source build.tcl
+  ```
+* **Arayüz açmadan bitstream üretmek için (Batch Modu):**
+  ```powershell
+  vivado -mode batch -source build.tcl
+  ```
+
+> **Not:** `vivado` komutu doğrudan tanınmazsa, Başlat menüsünden **Vivado 2025.2 Tcl Shell**'i açıp yukarıdaki komutları çalıştırabilir veya tam yol kullanabilirsiniz:
+> ```cmd
+> C:\Xilinx\Vivado\2025.2\bin\vivado.bat -source build.tcl
+> ```
+
+---
+
+### Geliştiriciler İçin: `build.tcl` Dosyasını Güncelleme
+Projeye yeni kaynak dosya veya constraint eklediğinizde, Vivado arayüzünün en altındaki **Tcl Console** sekmesinden şu komutu çalıştırarak kurulum betiğini güncelleyin:
+
+```tcl
+write_project_tcl -force ./build.tcl
+```
+
 Basys 3 FPGA kartı ve HC-SR04 ultrasonik mesafe sensörü kullanılarak VHDL ile geliştirilen park sensörü projesinin ortak tasarım standartları, modül arayüzleri ve dosya yapısıdır.
 
 ## 1. Proje Dosya Yapısı
@@ -44,3 +120,5 @@ Basys 3 FPGA kartı ve HC-SR04 ultrasonik mesafe sensörü kullanılarak VHDL il
 ## 5. Donanım Güvenlik Notu
 
 HC-SR04 sensörü **5 V**, Basys 3 pinleri ise **3.3 V** lojik seviyesinde çalıştığı için `echo` hattına mutlaka gerilim bölücü (örneğin $R_1 = 1\,\text{k}\Omega$, $R_2 = 1.8\,\text{k}\Omega \rightarrow \approx 3.21\,\text{V}$) bağlanmalıdır.
+
+
