@@ -31,9 +31,8 @@ architecture Dataflow of clock_divider is
     constant MAX_HIGH  : integer := sel_val(5, 24_999);       -- 250 us toggle (2 kHz)
 
     -- Current state signals (Register outputs)
-    signal c_1us, c_1khz, c_blink, c_low, c_high : integer := 0;
-    signal s_tick_1us, s_tick_1khz               : STD_LOGIC := '0';
-    signal s_blink, s_low, s_high                : STD_LOGIC := '0';
+    signal c_1us, c_1khz, c_blink, c_low, c_high : integer := 0; -- counter registers: There are five channel that count and hold which clock pulse sent lastly
+    signal s_tick_1us, s_tick_1khz s_blink, s_low, s_high : STD_LOGIC := '0'; -- output registers made by D flip-flops: It contains values that will be sent to output ports. It makes readable for invert function.
 
     -- Dataflow internal wires (Combinational logic outputs)
     signal hit_1us, hit_1khz, hit_blink, hit_low, hit_high : STD_LOGIC;
