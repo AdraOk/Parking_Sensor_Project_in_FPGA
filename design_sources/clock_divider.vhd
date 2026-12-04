@@ -19,7 +19,7 @@ end clock_divider;
 
 architecture Dataflow of clock_divider is
     -- Helper function to select simulation or hardware terminal counts
-    function sel_val(sim_v, real_v : integer) return integer is
+    function sel_val(sim_v, real_v : integer) return integer is -- if we cannot access to the XILINX ARTIX 7 FPGA BOARD for that moment, we can simulate in vivado virtually with low values to fast simulations.
     begin
         if SIM_MODE then return sim_v; else return real_v; end if;
     end function;
@@ -35,17 +35,17 @@ architecture Dataflow of clock_divider is
     signal s_tick_1us, s_tick_1khz s_blink, s_low, s_high : STD_LOGIC := '0'; -- output registers made by D flip-flops: It contains values that will be sent to output ports. It makes readable for invert function.
 
     -- Dataflow internal wires (Combinational logic outputs)
-    signal hit_1us, hit_1khz, hit_blink, hit_low, hit_high : STD_LOGIC;
-    signal next_c_1us, next_c_1khz, next_c_blink           : integer;
-    signal next_c_low, next_c_high                         : integer;
-    signal next_blink, next_low, next_high                 : STD_LOGIC;
+    signal hit_1us, hit_1khz, hit_blink, hit_low, hit_high : STD_LOGIC; -- comparator outputs: when related counter hits max value it turns to 1 otherwise it is 0.
+    signal next_c_1us, next_c_1khz, next_c_blink           : integer; -- next value of counters: physically connected to D input of D flip-flop and it contains next value for next clock signal
+    signal next_c_low, next_c_high                         : integer; 
+    signal next_blink, next_low, next_high                 : STD_LOGIC; -- next value of square waves: when hit values turns to 1, it inverts present state, when it is 0, present state is kept waiting at the start of D input of D flip-flop.
 
 begin
     -- =========================================================================
     -- 1. COMPARATORS: Check if counters reached their terminal counts
     -- =========================================================================
-    hit_1us   <= '1' when c_1us   = MAX_1US   else '0';
-    hit_1khz  <= '1' when c_1khz  = MAX_1KHZ  else '0';
+    hit_1us   <= '1' when c_1us   = MAX_1US   else '0'; 
+    hit_1khz  <= '1' when c_1khz  = MAX_1KHZ  else '0'; 
     hit_blink <= '1' when c_blink = MAX_BLINK else '0';
     hit_low   <= '1' when c_low   = MAX_LOW   else '0';
     hit_high  <= '1' when c_high  = MAX_HIGH  else '0';
