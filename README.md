@@ -76,8 +76,6 @@ Projeye yeni kaynak dosya veya constraint eklediğinizde, Vivado arayüzünün e
 write_project_tcl -force ./build.tcl
 ```
 
-Basys 3 FPGA kartı ve HC-SR04 ultrasonik mesafe sensörü kullanılarak VHDL ile geliştirilen park sensörü projesinin ortak tasarım standartları, modül arayüzleri ve dosya yapısıdır.
-
 ## 1. Proje Dosya Yapısı
 
 * **Design Sources:** `parking_sensor.vhd` (Top-Level), `sync_2ff.vhd`, `edge_detector.vhd`, `clock_divider.vhd`, `hc_sr04_ctrl.vhd`, `distance_reg.vhd`, `led_buzzer_ctrl.vhd`, `rounding_bcd.vhd`, `seven_seg_ctrl.vhd`, `lcd_ctrl.vhd`
