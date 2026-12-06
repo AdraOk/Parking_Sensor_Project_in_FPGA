@@ -78,21 +78,21 @@ begin
 
             when TRIG_ST =>
                 trig <= '1';
-                if us_cnt >= 10 then
+                if us_cnt >= TRIG_US then
                     next_state <= WAIT_ECHO;
                 end if;
 
             when WAIT_ECHO =>
                 if echo_rise = '1' then
                     next_state <= MEASURE;
-                elsif us_cnt >= 30000 then 
+                elsif us_cnt >= TIMEOUT_US then 
                     next_state <= COOLDOWN;
                 end if;
 
             when MEASURE =>
                 if echo_fall = '1' then
                     next_state <= LATCH;
-                elsif us_cnt >= 30000 then 
+                elsif us_cnt >= TIMEOUT_US then 
                     next_state <= COOLDOWN;
                 end if;
 
@@ -101,7 +101,7 @@ begin
                 next_state <= COOLDOWN;
 
             when COOLDOWN =>
-                if us_cnt >= 60000 then 
+                if us_cnt >= COOLDOWN_US then 
                     next_state <= IDLE;
                 end if;
         end case;
