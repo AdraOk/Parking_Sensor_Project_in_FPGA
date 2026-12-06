@@ -41,34 +41,26 @@ architecture Dataflow of clock_divider is
     signal next_blink, next_low, next_high                 : STD_LOGIC; -- next value of square waves: when hit values turns to 1, it inverts present state, when it is 0, present state is kept waiting at the start of D input of D flip-flop.
 
 begin
-    -- =========================================================================
     -- 1. COMPARATORS: Check if counters reached their terminal counts
-    -- =========================================================================
     hit_1us   <= '1' when c_1us   = MAX_1US   else '0'; 
     hit_1khz  <= '1' when c_1khz  = MAX_1KHZ  else '0'; 
     hit_blink <= '1' when c_blink = MAX_BLINK else '0';
     hit_low   <= '1' when c_low   = MAX_LOW   else '0';
     hit_high  <= '1' when c_high  = MAX_HIGH  else '0';
-
-    -- =========================================================================
+    
     -- 2. ADDERS & MUXES (Next-State Logic): Reset on hit, otherwise increment
-    -- =========================================================================
     next_c_1us   <= 0 when hit_1us   = '1' else c_1us   + 1;
     next_c_1khz  <= 0 when hit_1khz  = '1' else c_1khz  + 1;
     next_c_blink <= 0 when hit_blink = '1' else c_blink + 1;
     next_c_low   <= 0 when hit_low   = '1' else c_low   + 1;
     next_c_high  <= 0 when hit_high  = '1' else c_high  + 1;
 
-    -- =========================================================================
     -- 3. TOGGLE LOGIC (NOT + MUX): Invert on hit, otherwise hold state
-    -- =========================================================================
     next_blink <= not s_blink when hit_blink = '1' else s_blink;
     next_low   <= not s_low   when hit_low   = '1' else s_low;
     next_high  <= not s_high  when hit_high  = '1' else s_high;
 
-    -- =========================================================================
     -- 4. REGISTER BANK (Pure D Flip-Flops - no combinational logic inside)
-    -- =========================================================================
     reg_bank: process(clk, rst)
     begin
         if rst = '1' then
@@ -89,10 +81,8 @@ begin
             s_high      <= next_high;
         end if;
     end process;
-
-    -- =========================================================================
+            
     -- 5. OUTPUT ASSIGNMENTS
-    -- =========================================================================
     tick_1us     <= s_tick_1us;
     tick_1khz    <= s_tick_1khz;
     blink_clk    <= s_blink;
