@@ -13,9 +13,9 @@ entity sensor is
 end sensor;
 
 architecture structural of sensor is
-  signal tick_us, tich_hz, clk_blink, clk_buz_low, clk_buz_h, load_reg: std_logic;
-  signal echo_s, echo_r, echo_f : std_logic;
-  signal dist_raw, dist_cm : std_logic_vector(8 downto 0);
+  signal tick_1us, tich_1hz, blink_clk, buz_low_clk, buz_high_clk, load_reg: std_logic;
+  signal echo_sync, echo_rise, echo_fall : std_logic;
+  signal distance_raw, distance_cm : std_logic_vector(8 downto 0);
   signal bcd_h, bcd_t, bcd_o: std_logic_vector(3 downto 0);
 begin
   u_clk_div: entity work.clock_divider
@@ -23,52 +23,52 @@ begin
     port map(
       =>clk,
       =>rst,
-      =>tick_us,
-      =>tick_hz,
-      =>clk_blink,
-      =>clk_buz_low,
-      =>clk_buz_h
+      =>tick_1us,
+      =>tick_1hz,
+      =>blink_clk,
+      =>buz_low_clk,
+      =>buz_high_clk
     );
   u_sync: entity work.sync_2ff
     port map(
       =>clk,
       =>rst,
       =>echo,
-      =>echo_s
+      =>echo_sync
     );
   u_edge: entity work.edge_detector
     port map(
       clk=>clk,
       rst=>rst,
-      echo_s=>echo_s,
-      r_edge=>echo_r,
-      f_edge=>echo_f
+      echo_s=>echo_sync,
+      r_edge=>echo_rise,
+      f_edge=>echo_fall
     );
   u_sensor: entity work.hc_sr04_ctrl
     port map(
       =>clk,
       =>rst,
-      =>tick_us,
-      =>echo_r,
-      =>echo_f,
+      =>tick_1us,
+      =>echo_rise,
+      =>echo_fall,
       =>trig,
       =>load_reg,
-      =>dist_raw
+      =>distance_raw
     );
   u_reg: entity work.distance_reg
     port map(
       =>clk,
       =>rst,
       =>load_reg,
-      =>dist_raw,
-      =>dist_cm
+      =>distance_raw,
+      =>distance_cm
     );
   u_alert: entity work.led_buzzer_ctrl
     port map(
-      =>dist_cm,
-      =>clk_blink,
-      =>clk_buz_low,
-      =>clk_buz_h,
+      =>distance_cm,
+      =>blink_clk,
+      =>buz_low_clk,
+      =>buz_high_clk,
       =>led_g,
       =>led_r,
       =>led_y,
@@ -76,7 +76,7 @@ begin
     );
   u_bcd: entity work.rounding_bcd
     port map(
-      =>dist_cm,
+      =>distance_cm,
       =>bcd_h,
       =>bcd_t,
       =>bcd_o
@@ -85,7 +85,7 @@ begin
     port map(
       =>clk,
       =>rst,
-      =>tick_hz,
+      =>tick_1us,
       =>bcd_h,
       =>bcd_t,
       =>bcd_o,
@@ -96,7 +96,7 @@ begin
     port map(
       =>clk,
       =>rst,
-      =>tick_hz,
+      =>tick_1us,
       =>bcd_h,
       =>bcd_t,
       =>bcd_o,
