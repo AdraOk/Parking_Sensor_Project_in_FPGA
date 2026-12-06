@@ -5,7 +5,7 @@ entity sensor is
   Generic(SIM_MODE: boolean:=false);
   Port(
     clk, rst, echo: in std_logic;
-    trig, led_g, led_y,Led_r, buzzer, lcd_rs, Lcd_en: out std_logic;
+    trig, led_g, led_y,Led_r, buzzer, lcd_rs, lcd_en: out std_logic;
     seg: out std_logic_vector(6 downto 0);
     an: out std_logic_vector(3 downto 0);
     lcd_data: out std_logic_vector(7 downto 0)
