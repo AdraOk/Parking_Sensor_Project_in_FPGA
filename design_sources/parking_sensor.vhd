@@ -76,21 +76,21 @@ begin
     );
   u_bcd: entity work.rounding_bcd
     port map(
-      =>distance_cm,
-      =>bcd_h,
-      =>bcd_t,
-      =>bcd_o
+      distance_cm=>distance_cm,
+      bcd_h=>bcd_h,
+      bcd_t=>bcd_t,
+      bcd_o=>bcd_o
     );
   u_7seg:entity work.seven_seg_ctrl
     port map(
-      =>clk,
-      =>rst,
-      =>tick_1us,
-      =>bcd_h,
-      =>bcd_t,
-      =>bcd_o,
-      =>seg,
-      =>an
+      clk=>clk,
+      rst=>rst,
+      tick_1us=>tick_1us,
+      bcd_h=>bcd_h,
+      bcd_t=>bcd_t,
+      bcd_o=>bcd_o,
+      seg=>seg,
+      an=>an
     );
   u_lcd: entity work.lcd_ctrl
     port map(
