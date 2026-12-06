@@ -1,5 +1,5 @@
 library IEEE;
-use IEEE.STD_LOGIC_1164;
+use IEEE.STD_LOGIC_1164.ALL;
 
 entity sensor is
   Generic(SIM_MODE: boolean:=false);
@@ -96,7 +96,7 @@ begin
     port map(
       clk=>clk,
       rst=>rst,
-      tick_1khz=>tick_1us,
+      tick_1khz=>tick_1khz,
       hundreds=>bcd_h,
       tens=>bcd_t,
       ones=>bcd_o,
