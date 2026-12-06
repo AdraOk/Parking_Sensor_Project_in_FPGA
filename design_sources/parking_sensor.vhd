@@ -38,12 +38,11 @@ begin
     );
   u_edge: entity work.edge_detector
     port map(
-      =>clk,
-      =>rst,
-      =>echo,
-      =>echo_s,
-      =>echo_r,
-      =>echo_f
+      clk=>clk,
+      rst=>rst,
+      echo_s=>echo_s,
+      r_edge=>echo_r,
+      f_edge=>echo_f
     );
   u_sensor: entity work.hc_sr04_ctrl
     port map(
