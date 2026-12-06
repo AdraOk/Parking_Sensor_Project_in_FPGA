@@ -13,7 +13,7 @@ entity sensor is
 end sensor;
 
 architecture structural of sensor is
-  signal tick_1us, tich_1hz, blink_clk, buz_low_clk, buz_high_clk, load_reg: std_logic;
+  signal tick_1us, tick_1hz, blink_clk, buz_low_clk, buz_high_clk, load_reg: std_logic;
   signal echo_sync, echo_rise, echo_fall : std_logic;
   signal distance_raw, distance_cm : std_logic_vector(8 downto 0);
   signal bcd_h, bcd_t, bcd_o: std_logic_vector(3 downto 0);
