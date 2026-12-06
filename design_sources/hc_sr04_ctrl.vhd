@@ -19,6 +19,15 @@ entity hc_sr04_ctrl is
     end hc_sr04_ctrl;
 
 architecture Behavioral of hc_sr04_ctrl is
+    function sel_val(sim_v, real_v : integer) return integer is
+    begin
+        if SIM_MODE then return sim_v; else return real_v; end if;
+    end function;
+
+    constant TRIG_US     : integer := 11;                     -- 10..11 us guaranteed pulse
+    constant TIMEOUT_US  : integer := sel_val(200, 25000);    -- ~431 cm max (< 511 overflow)
+    constant COOLDOWN_US : integer := sel_val(100, 60000);    -- 60 ms between measurements
+
     type state_type is (IDLE, TRIG_ST, WAIT_ECHO, MEASURE, LATCH, COOLDOWN);
     signal state, next_state : state_type;
 
