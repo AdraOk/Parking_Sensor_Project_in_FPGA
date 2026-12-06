@@ -21,20 +21,20 @@ begin
   u_clk_div: entity work.clock_divider
     generic map(SIM_MODE=> SIM_MODE)
     port map(
-      =>clk,
-      =>rst,
-      =>tick_1us,
-      =>tick_1hz,
-      =>blink_clk,
-      =>buz_low_clk,
-      =>buz_high_clk
+      clk=>clk,
+      rst=>rst,
+      tick_1us=>tick_1us,
+      tick_1khz=>tick_1hz,
+      blink_clk=>blink_clk,
+      buz_low_clk=>buz_low_clk,
+      buz_high_clk=>buz_high_clk
     );
   u_sync: entity work.sync_2ff
     port map(
-      =>clk,
-      =>rst,
-      =>echo,
-      =>echo_sync
+      clk=>clk,
+      rst=>rst,
+      echo=>echo,
+      echo_sync=>echo_sync
     );
   u_edge: entity work.edge_detector
     port map(
@@ -46,33 +46,33 @@ begin
     );
   u_sensor: entity work.hc_sr04_ctrl
     port map(
-      =>clk,
-      =>rst,
-      =>tick_1us,
-      =>echo_rise,
-      =>echo_fall,
-      =>trig,
-      =>load_reg,
-      =>distance_raw
+      clk =>clk,
+      rst=>rst,
+       tick_1us=>tick_1us,
+      echo_rise=>echo_rise,
+      echo_fall=>echo_fall,
+      trig=>trig,
+      load_reg=>load_reg,
+      distance_raw=>distance_raw
     );
   u_reg: entity work.distance_reg
     port map(
-      =>clk,
-      =>rst,
-      =>load_reg,
-      =>distance_raw,
-      =>distance_cm
+      clk=>clk,
+      rst=>rst,
+      load_reg=>load_reg,
+      d_in=>distance_raw,
+      d_out=>distance_cm
     );
   u_alert: entity work.led_buzzer_ctrl
     port map(
-      =>distance_cm,
-      =>blink_clk,
-      =>buz_low_clk,
-      =>buz_high_clk,
-      =>led_g,
-      =>led_r,
-      =>led_y,
-      =>buzzer
+      distance_cm=>distance_cm,
+      blink_clk=>blink_clk,
+      buz_low_clk=>buz_low_clk,
+      buz_high_clk=>buz_high_clk,
+      led_g=>led_g,
+      led_y=>led_r,
+      led_r=>led_y,
+      buzzer=>buzzer
     );
   u_bcd: entity work.rounding_bcd
     port map(
@@ -94,14 +94,14 @@ begin
     );
   u_lcd: entity work.lcd_ctrl
     port map(
-      =>clk,
-      =>rst,
-      =>tick_1us,
-      =>bcd_h,
-      =>bcd_t,
-      =>bcd_o,
-      =>lcd_rs,
-      =>lcd_en,
-      =>lcd_data
+      clk=>clk,
+      rst=>rst,
+      tick_1khz=>tick_1us,
+      hundreds=>bcd_h,
+      tens=>bcd_t,
+      ones=>bcd_o,
+      lcd_rs=>lcd_rs,
+      lcd_en=>lcd_en,
+      lcd_data=>lcd_data
     );
 end structural;
