@@ -70,8 +70,8 @@ begin
       buz_low_clk=>buz_low_clk,
       buz_high_clk=>buz_high_clk,
       led_g=>led_g,
-      led_y=>led_r,
-      led_r=>led_y,
+      led_y=>led_y,
+      led_r=>led_r,
       buzzer=>buzzer
     );
   u_bcd: entity work.rounding_bcd
