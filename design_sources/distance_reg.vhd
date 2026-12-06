@@ -12,17 +12,17 @@ entity distance_reg is
 end distance_reg;
 
 architecture Behavioral of distance_reg is
-    signal reg_data : std_logic_vector(8 downto 0) := (others => '0');
+signal reg_data : std_logic_vector(8 downto 0) := (others => '0');
 begin
 
     process(clk)
     begin
         if rising_edge(clk) then
          if rst = '1' then
-             reg_data <= (others => '0');
+        reg_data <= (others => '0');
             
             elsif load_reg = '1' then
-            reg_data <= d_in;
+        reg_data <= d_in;
             end if;
        
                 end if;
