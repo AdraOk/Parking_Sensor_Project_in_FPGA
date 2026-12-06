@@ -3,17 +3,20 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
 entity hc_sr04_ctrl is
-    Port (
-        clk          : in  STD_LOGIC;
-        rst          : in  STD_LOGIC;
-        tick_1us     : in  STD_LOGIC;
-        echo_rise    : in  STD_LOGIC;
-        echo_fall    : in  STD_LOGIC;
-        trig         : out STD_LOGIC;
-        load_reg     : out STD_LOGIC;
-        distance_raw : out STD_LOGIC_VECTOR(8 downto 0)
+    Generic ( 
+    SIM_MODE : boolean := false -- Set to true for faster simulation
     );
-end hc_sr04_ctrl;
+        Port (
+            clk          : in  STD_LOGIC;
+            rst          : in  STD_LOGIC;
+            tick_1us     : in  STD_LOGIC;
+            echo_rise    : in  STD_LOGIC;
+            echo_fall    : in  STD_LOGIC;
+            trig         : out STD_LOGIC;
+            load_reg     : out STD_LOGIC;
+            distance_raw : out STD_LOGIC_VECTOR(8 downto 0)
+        );
+    end hc_sr04_ctrl;
 
 architecture Behavioral of hc_sr04_ctrl is
     type state_type is (IDLE, TRIG_ST, WAIT_ECHO, MEASURE, LATCH, COOLDOWN);
