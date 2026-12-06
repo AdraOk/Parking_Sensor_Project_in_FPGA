@@ -18,12 +18,14 @@ begin
     process(clk)
     begin
         if rising_edge(clk) then
-            if rst = '1' then
-                reg_data <= (others => '0');
+         if rst = '1' then
+             reg_data <= (others => '0');
+            
             elsif load_reg = '1' then
-                reg_data <= d_in;
+            reg_data <= d_in;
             end if;
-        end if;
+       
+                end if;
     end process;
 
     d_out <= reg_data;
