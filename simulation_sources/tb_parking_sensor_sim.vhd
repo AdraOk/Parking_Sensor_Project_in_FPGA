@@ -31,10 +31,31 @@ begin
       lcd_data=>lcd_data
     );
 
-  process
-  begin
-    rst<='
-      
+    process
+    begin
+      rst<='1';
+      wait for 30 ns;
+      rst<='0';
+   
+      wait until trig='0'; --safe
+      wait for 40 ns;
+      echo<='1'; 
+      wait for 960 ns;
+      echo <='0';
 
+      wait until trig='0'; --caution
+      wait for 40 ns;
+      echo<='1'; 
+      wait for 500 ns;
+      echo <='0';
+
+      wait until trig='0'; --danger
+      wait for 40 ns;
+      echo<='1'; 
+      wait for 240 ns;
+      echo <='0';
       
+      wait for 1000 ns;
+      wait;
+    end process;      
 end behavioral;
