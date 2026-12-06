@@ -25,7 +25,7 @@ architecture Behavioral of hc_sr04_ctrl is
     end function;
 
     constant TRIG_US     : integer := 11;                     -- 10..11 us guaranteed pulse
-    constant TIMEOUT_US  : integer := sel_val(200, 25000);    -- ~431 cm max (< 511 overflow)
+    constant TIMEOUT_US  : integer := sel_val(2000, 25000);    -- ~431 cm max (< 511 overflow)
     constant COOLDOWN_US : integer := sel_val(100, 60000);    -- 60 ms between measurements
 
     type state_type is (IDLE, TRIG_ST, WAIT_ECHO, MEASURE, LATCH, COOLDOWN);
