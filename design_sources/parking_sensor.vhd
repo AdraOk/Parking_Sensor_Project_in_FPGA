@@ -1,7 +1,7 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
-entity sensor is
+entity parking_sensor is
   Generic(SIM_MODE: boolean:=false);
   Port(
     clk, rst, echo: in std_logic;
@@ -10,10 +10,10 @@ entity sensor is
     an: out std_logic_vector(3 downto 0);
     lcd_data: out std_logic_vector(7 downto 0)
     );
-end sensor;
+end parking_sensor;
 
-architecture structural of sensor is
-  signal tick_1us, tick_1hz, blink_clk, buz_low_clk, buz_high_clk, load_reg: std_logic;
+architecture structural of parking_sensor is
+  signal tick_1us, tick_1khz, blink_clk, buz_low_clk, buz_high_clk, load_reg: std_logic;
   signal echo_sync, echo_rise, echo_fall : std_logic;
   signal distance_raw, distance_cm : std_logic_vector(8 downto 0);
   signal bcd_h, bcd_t, bcd_o: std_logic_vector(3 downto 0);
@@ -24,7 +24,7 @@ begin
       clk=>clk,
       rst=>rst,
       tick_1us=>tick_1us,
-      tick_1khz=>tick_1hz,
+      tick_1khz=>tick_1khz,
       blink_clk=>blink_clk,
       buz_low_clk=>buz_low_clk,
       buz_high_clk=>buz_high_clk
@@ -45,6 +45,7 @@ begin
       f_edge=>echo_fall
     );
   u_sensor: entity work.hc_sr04_ctrl
+    generic map (SIM_MODE => SIM_MODE)
     port map(
       clk =>clk,
       rst=>rst,
