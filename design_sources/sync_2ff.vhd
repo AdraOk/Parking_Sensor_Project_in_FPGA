@@ -18,12 +18,13 @@ begin
     process(clk)
     begin
         if rising_edge(clk) then
-            if rst = '1' then
-                ff1 <= '0';
-                ff2 <= '0';
-            else
-                ff1 <= echo;
-                ff2 <= ff1;
+         if rst = '1' then
+          ff1 <= '0';
+            ff2 <= '0';
+        
+       else
+        ff1 <= echo;
+        ff2 <= ff1;
             end if;
         end if;
     end process;
