@@ -20,11 +20,11 @@ begin
 
     u_edge : entity work.edge_detector
         port map (
-            clk       => clk,
-            rst       => rst,
-            sig_in    => sync_out,
-            rise_edge => rise_edge,
-            fall_edge => fall_edge
+            clk    => clk,
+            rst    => rst,
+            echo_s => sync_out,
+            r_edge => rise_edge,
+            f_edge => fall_edge
         );
 
     process
