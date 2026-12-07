@@ -4,7 +4,7 @@ use IEEE.STD_LOGIC_1164.ALL;
 entity sim is
 end sim;
 
-architecture behavioral of sim is
+architecture behavioral of tb_parking_sensor is
     signal clk, rst, echo : std_logic := '0';
     signal trig, led_g, led_y, led_r, buzzer : std_logic;
     signal lcd_rs, lcd_en : std_logic;
