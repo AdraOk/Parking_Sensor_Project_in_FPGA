@@ -86,7 +86,7 @@ begin
     port map(
       clk=>clk,
       rst=>rst,
-      tick_1us=>tick_1us,
+      tick_1khz=>tick_1khz,
       bcd_h=>bcd_h,
       bcd_t=>bcd_t,
       bcd_o=>bcd_o,
